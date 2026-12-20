@@ -1,0 +1,30 @@
+# Ядро
+torch>=2.1.0
+transformers>=4.36.0
+datasets>=2.16.0
+evaluate>=0.4.1
+peft>=0.7.1
+accelerate>=0.25.0
+bitsandbytes>=0.41.0
+
+# Данные и анализ
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+
+# Работа с HuggingFace Hub
+huggingface_hub>=0.20.0
+
+# Ноутбуки
+jupyter>=1.0.0
+ipykernel>=6.27.0
+tqdm>=4.66.0
+
+# Конфигурация и утилиты
+python-dotenv>=1.0.0
+pyyaml>=6.0
+requests>=2.31.0
+
+# Визуализация
+matplotlib>=3.8.0
+seaborn>=0.13.0

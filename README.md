@@ -1,1 +1,83 @@
 # llm_gpt_fune_tuning_lora_hf
+
+![Status](https://img.shields.io/badge/Status-Work%20in%20progress-yellow?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3.10+-blue?style=for-the-badge)
+
+## Content
+
+- [Roadmap](#roadmap)
+- [Project intro](#project-intro)
+- [Fast start](#fast-start)
+- [Project Architecture](#project-architecture)
+- [Project structure](#project-structure)
+- [Tech](#tech)
+
+## Roadmap
+
+- [x] Project structure creating
+- [ ] Setup: model + tokenizer + special tokens
+- [ ] Dataset 1: ru_turbo_alpaca (HuggingFace)
+- [ ] Preprocessing + DataCollator
+- [ ] Forward pass & loss check
+- [ ] Full fine-tuning (TrainingArguments + Trainer)
+- [ ] Inference and generation
+- [ ] LoRA fine-tuning
+- [ ] Push models to HF Hub
+
+## Project intro
+This project provides examples of fine-tuning models from the `GPT-2` family (from the Hugging Face platform) on dataset `ru_turbo_alpaca`, demonstrates several methods for preparing these datasets, and includes an example of fine-tuning a model using the `LoRA` method:
+- **ru_turbo_alpaca** - instructions and dialogues ([HuggingFace](https://huggingface.co/datasets/IlyaGusev/ru_turbo_alpaca_evol_instruct))
+
+
+**The purpose of this project** is to demonstrate the general principle behind training LLM models; therefore, it uses a lightweight model `rugpt3small_based_on_gpt2` that is not suitable for serious tasks but can easily run on a CPU.
+
+## Fast start
+
+```bash
+# 1. Clone
+git clone https://github.com/VVN8819/llm_gpt_fune_tuning_lora_hf.git
+cd llm_gpt_fune_tuning_lora_hf
+
+# 2. Create a virtual environment
+python -m venv venv
+.\venv\Scripts\Activate.ps1   # Windows PowerShell
+# source venv/bin/activate    # Linux/Mac
+
+# 3. Install requirements.txt
+pip install -r requirements.txt
+
+# 4. Set up a HuggingFace token
+copy .env.example .env
+# Edit .env and enter your HF_TOKEN
+```
+
+## Project Architecture
+
+```mermaid
+
+```
+
+## Project structure
+```bash
+llm_gpt_fune_tuning_lora_hf/
+├── .gitignore
+├── .env.example              # HuggingFace token
+├── LICENSE
+├── README.md
+└── requirements.txt
+```
+
+## Tech
+- Python 3.10+
+- PyTorch
+- Hugging Face Transformers
+- Hugging Face Datasets
+- PEFT
+- Accelerate
+- BitsAndBytes
+- Pandas, NumPy
+- Matplotlib, Seaborn
+
+[⬆️ Наверх](#content)
+
+
