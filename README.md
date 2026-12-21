@@ -67,6 +67,33 @@ llm_gpt_fune_tuning_lora_hf/
 └── requirements.txt
 ```
 
+## Dataset 1: ru_turbo_alpaca (HuggingFace)
+### Dataset Card (https://huggingface.co/datasets/IlyaGusev/ru_turbo_alpaca_evol_instruct/blob/main/README.md)
+```bash
+dataset_info:
+  features:
+    - name: instruction
+      dtype: string
+    - name: output
+      dtype: string
+    - name: iteration
+      dtype: uint32
+  splits:
+    - name: train
+      num_bytes: 105428021
+      num_examples: 47793
+  download_size: 27572163
+  dataset_size: 105428021
+license: cc-by-4.0
+task_categories:
+  - text-generation
+language:
+  - ru
+size_categories:
+  - 10K<n<100K
+```
+We can see that `ru_turbo_alpaca` follows a classic **Instruction-Response structure** and contains approximately 48,000 examples. This allows us to use it to train a model for structured dialogue, rather than just for generating continuous text.
+
 ## Tech
 - Python 3.10+
 - PyTorch
