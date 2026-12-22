@@ -1,6 +1,8 @@
 # Данные
 *.csv
 *.xlsx
+b_data/ba_raw/**
+!b_data/ba_raw/**/.gitkeep
 
 # Python
 __pycache__/
