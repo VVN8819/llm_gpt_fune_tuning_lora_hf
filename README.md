@@ -49,6 +49,12 @@ pip install -r requirements.txt
 # 4. Set up a HuggingFace token
 copy .env.example .env
 # Edit .env and enter your HF_TOKEN
+
+# 5. Download raw data
+python -m src.data_utils --download all
+
+# or just alpaca
+python -m src.data_utils --download alpaca
 ```
 
 ## Project Architecture
@@ -60,6 +66,19 @@ copy .env.example .env
 ## Project structure
 ```bash
 llm_gpt_fune_tuning_lora_hf/
+├── a_scr/                           # Source code
+│   ├── aa_data_utils.py                    # Utilities for raw data downloading
+│   └── ab_config.py                        # Configuration: paths, constants, parameters
+│
+├── b_data/                          # Project data
+│   └── ba_raw/                        # Raw, original data
+│       └── baa_alpaca/                   # Folder for dataset from HF
+│           └── data.jsonl                   # Original dataset from HF
+│
+├── notebooks/                       # Jupyter-notebooks for research
+│   └── eda/
+│       └── 01_explore_alpaca.ipynb         # Exploratory Data Analysis (EDA) alpaca
+│
 ├── .gitignore
 ├── .env.example              # HuggingFace token
 ├── LICENSE

@@ -3,12 +3,12 @@
 """
 Утилиты для загрузки и обработки датасетов.
 """
-import argparse
 from pathlib import Path
 from huggingface_hub import hf_hub_download
 import zstandard as zstd
-import json
-import os
+from datasets import load_dataset
+
+from .ab_config import ALPACA_RAW_DIR, ALPACA_RAW_FILE
 
 def download_raw_alpaca(output_dir: Path = None):
     """
@@ -19,7 +19,7 @@ def download_raw_alpaca(output_dir: Path = None):
         Path к сохранённому файлу data.jsonl
     """
     if output_dir is None:
-        output_dir = Path(__file__).parent.parent / "b_data" / "ba_raw" / "baa_alpaca"
+        output_dir = ALPACA_RAW_DIR
         
     output_dir.mkdir(parents=True, exist_ok=True)
     output_file = output_dir / "data.jsonl"
@@ -52,10 +52,8 @@ def load_alpaca_dataset(data_path: Path = None):
     """
     Загружает датасет alpaca из локального файла или скачивает его.
     """
-    from datasets import load_dataset
-    
     if data_path is None:
-        data_path = Path(__file__).parent.parent / "b_data" / "ba_raw" / "baa_alpaca" / "data.jsonl"
+        data_path = ALPACA_RAW_FILE
         
     # Если файл не существует, скачиваем его
     if not data_path.exists():
