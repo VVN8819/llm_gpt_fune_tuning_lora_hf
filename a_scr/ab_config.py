@@ -5,8 +5,6 @@
 Единый источник истины для всех настроек.
 """
 from pathlib import Path
-import os
-from dotenv import load_dotenv
 
 # Базовая директория проекта (корень репозитория)
 BASE_DIR = Path(__file__).parent.parent
@@ -33,10 +31,21 @@ def create_directories():
         PROCESSED_DATA_DIR,
         EDA_DATA_PATH,
         ALPACA_RAW_DIR,
+        PLOTS_PATH,
     ]
     
     for directory in directories:
         directory.mkdir(parents=True, exist_ok=True)
         print(f"- Создана директория: {directory}")
 
+# ============ НАСТРОЙКИ МОДЕЛИ ============
+MODEL_NAME = "ai-forever/rugpt3small_based_on_gpt2"
 
+# ============ СПЕЦТОКЕНЫ ============
+SPECIAL_TOKENS = {
+    "bos_token": "<bos>",
+    "eos_token": "<eos>",
+    "pad_token": "<pad>",
+    "unk_token": "<unk>",
+    "sep_token": "<sep>",
+}

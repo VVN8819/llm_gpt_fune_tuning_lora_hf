@@ -113,6 +113,12 @@ size_categories:
 ```
 We can see that `ru_turbo_alpaca` follows a classic **Instruction-Response structure** and contains approximately 48,000 examples. This allows us to use it to train a model for structured dialogue, rather than just for generating continuous text.
 
+### EDA
+- 47793 texts downloaded
+- Columns: ['instruction', 'output', 'iteration']
+- loading and configuration of the model and tokenizer: The vocabulary size and the embedding size match (50260)
+
+
 ## Tech
 - Python 3.10+
 - PyTorch
