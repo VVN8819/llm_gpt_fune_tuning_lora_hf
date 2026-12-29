@@ -19,7 +19,7 @@
 - [x] Project structure creating
 - [x] Setup: model + tokenizer + special tokens
 - [x] Dataset 1: ru_turbo_alpaca (HuggingFace)
-- [ ] EDA of ru_turbo_alpaca
+- [x] EDA of ru_turbo_alpaca
 - [ ] Preprocessing + DataCollator
 - [ ] Forward pass & loss check
 - [ ] Full fine-tuning (TrainingArguments + Trainer)
@@ -71,7 +71,9 @@ python -m src.data_utils --download alpaca
 llm_gpt_fune_tuning_lora_hf/
 ├── a_scr/                           # Source code
 │   ├── aa_data_utils.py                    # Utilities for raw data downloading
-│   └── ab_config.py                        # Configuration: paths, constants, parameters
+│   ├── ab_config.py                        # Configuration: paths, constants, parameters
+│   ├── ac_model_utils.py                   # Loading and configuring the model and tokenizer
+│   └── ad_preprocess.py                    # Dataset preprocessing
 │
 ├── b_data/                          # Project data
 │   └── ba_raw/                        # Raw, original data

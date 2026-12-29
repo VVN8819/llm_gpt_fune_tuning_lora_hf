@@ -49,3 +49,30 @@ SPECIAL_TOKENS = {
     "unk_token": "<unk>",
     "sep_token": "<sep>",
 }
+
+# ========= СИСТЕМНЫЙ ПРОМТ ==========
+SYSTEM_PROMPT = "Ты - полезный ассистент. Отвечай кратко и по делу."
+
+# ========== ГИПЕРПАРАМЕТРЫ ОБУЧЕНИЯ ========
+TRAINING_CONFIG = {
+    "max_length": 512, # выбран на основе 95-го перцентиля EDA
+    "batch_size": 4, # маленький, т.к. обучаем на CPU
+    "learning_rate": 2e-4, 
+    "num_epochs": 3,
+    "warmup_ratio": 0.1,
+    "logging_steps": 50,
+    "save_steps": 500,
+    "weight_decay": 0.01,
+}
+
+# ========= LoRA КОНФИГУРАЦИЯ ===========
+LORA_CONFIG = {
+    "r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "target_modules": ["c_attn"], # для GPT-2
+    "bias": "none",
+    "task_type": "CAUSAL_LM",
+}
+
+
